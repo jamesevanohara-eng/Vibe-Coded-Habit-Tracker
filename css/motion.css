@@ -1,0 +1,42 @@
+/* Aurora drift behind the hero */
+.hero, .dark .hero { background-size: 250% 250%; animation: aurora 12s ease-in-out infinite alternate; }
+@keyframes aurora { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+/* Flowing gradient headline */
+.hero h2 { background: linear-gradient(90deg, #7a2b56, #d9426f, #d96a1f, #7a2b56); background-size: 300%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s linear infinite; }
+@keyframes flow { to { background-position: 300%; } }
+
+/* Card lift with a pointer spotlight */
+.stat, .panel, .habit-card, .challenge-card, .entry-card {
+  background-image: radial-gradient(220px circle at var(--mx, -300px) var(--my, -300px), #ff9a4d26, transparent 70%);
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .25s; }
+.habit-card:hover, .challenge-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #ee5d8730; }
+
+/* Shimmer across progress bars */
+.progress-track span, .xp span { position: relative; overflow: hidden; }
+.progress-track span::after, .xp span::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #fff9 50%, transparent 70%); animation: shimmer 2.2s infinite; }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* Staggered entrance, spring modal, pulsing today cell */
+.page.active .stat, .page.active .entry-card { animation: rise .5s backwards; }
+.page.active :nth-child(2) { animation-delay: .07s; }
+.page.active .stat:nth-child(3), .page.active .entry-card:nth-child(3) { animation-delay: .14s; }
+.page.active .stat:nth-child(4), .page.active .entry-card:nth-child(4) { animation-delay: .21s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.modal-back.open .modal { animation: spring .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes spring { from { opacity: 0; transform: scale(.85); } }
+.matrix-cell.today-cell { animation: pulse 1.8s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px #ee5d8733; } }
+
+/* Button ripple */
+.ripple { position: fixed; z-index: 30; width: 14px; height: 14px; margin: -7px; border-radius: 50%;
+  border: 2px solid #ee5d87; pointer-events: none; animation: ripple .55s ease-out forwards; }
+@keyframes ripple { to { transform: scale(5); opacity: 0; } }
+
+/* Lottie mascot */
+.lottie-box { width: 180px; height: 180px; }
+.capy.hop { animation: hop .9s 2; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
